@@ -1,53 +1,131 @@
-# URL Threat Checker
+# 🔒 URL Threat Checker
 
-A beginner-friendly machine learning project in Python that predicts whether a URL is **malicious** (phishing/malware) or **benign** by inspecting only the URL text. It includes a command-line predictor and a dark-themed Flask web interface that runs locally in Google Chrome.
+A Machine Learning-based web application that predicts whether a URL is **Safe** or **Malicious** by analyzing URL features. The project is built using **Python, Flask, and Scikit-learn** and provides real-time URL threat detection through a simple web interface.
 
-> **Safety Note:** The downloader only fetches public feed files as plain text, and the app only analyzes the URL string itself. Neither script ever opens, visits, or sends requests to any URL being checked.
+---
 
-## Project Structure
+## 📖 Project Overview
 
-```text
+Cyber threats such as phishing and malicious websites are increasing every day. This project helps users identify suspicious URLs before visiting them by using a trained Machine Learning model.
+
+---
+
+## ✨ Features
+
+- Detects malicious and safe URLs
+- Machine Learning-based prediction
+- Simple and user-friendly web interface
+- Fast real-time analysis
+- Built with Flask
+
+---
+
+## 🛠️ Technologies Used
+
+- Python
+- Flask
+- Scikit-learn
+- Pandas
+- NumPy
+- HTML
+- CSS
+- JavaScript
+- Joblib
+
+---
+
+## 📂 Project Structure
+
+```
 url-threat-checker/
-├── data/                    # Dataset CSV created by download_data.py
-├── models/                  # Trained Random Forest model (url_model.joblib)
+│── app.py
+│── requirements.txt
+│── README.md
+│── .gitignore
+│
+├── data/
+├── models/
 ├── src/
-│   ├── download_data.py     # Downloads public malicious & benign URL feeds
-│   ├── features.py          # Extracts 12 numeric lexical features from a URL
-│   ├── train.py             # Trains and evaluates the Random Forest model
-│   └── predict.py           # CLI tool: python src/predict.py "http://example.com"
 ├── static/
-│   ├── style.css            # Dark navy UI styles
-│   └── script.js            # Form handling, SVG gauge, recent checks
-├── templates/
-│   └── index.html           # Main web page
-├── app.py                   # Flask server
-├── requirements.txt
-└── README.md
+└── templates/
 ```
 
-## Setup & Run (Windows Command Prompt)
+---
 
-Open **Command Prompt** (`cmd`) in the project folder and run:
+## 🚀 Installation
 
-1. `python -m venv venv`
-2. `venv\Scripts\activate`
-3. `pip install -r requirements.txt`
-4. `python src/download_data.py`
-5. `python src/train.py`
-6. `python app.py`
+Clone the repository:
 
-(Chrome opens automatically at `http://127.0.0.1:5000`. If it doesn't, open it manually.)
-
-### Command-Line Usage
-
-After running steps 1–5, you can also check URLs directly from the terminal:
-
-```cmd
-python src/predict.py "http://192.168.1.1/secure-login-verify-account.php"
+```bash
+git clone https://github.com/harshitha3169/url-threat-checker.git
 ```
 
-## Known Dataset Limitation (v1)
+Go to the project folder:
 
-The benign URLs come from the **Tranco Top 1M** list, which only provides bare domain names (turned into `https://domain`). In contrast, malicious URLs from feeds like URLhaus, OpenPhish, and PhishTank usually include full paths (such as `/login.php` or `/payload.exe`).
+```bash
+cd url-threat-checker
+```
 
-Because of this difference, a model trained on this dataset can partially rely on *"has a URL path = malicious"* and *"uses HTTPS without a path = benign"*. That makes test scores look higher than they would be on real-world benign URLs that have long paths (like a Wikipedia article or Google Docs link).
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+## ⚙️ How It Works
+
+1. Enter a URL in the web application.
+2. The application extracts URL-based features.
+3. The Machine Learning model analyzes the features.
+4. The model predicts whether the URL is Safe or Malicious.
+5. The prediction is displayed instantly.
+
+---
+
+## 📸 Screenshots
+
+Add screenshots of your application here.
+
+Example:
+
+- Home Page
+- Prediction Result (Safe URL)
+- Prediction Result (Malicious URL)
+
+---
+
+## 🔮 Future Enhancements
+
+- Improve prediction accuracy
+- Detect newly emerging phishing URLs
+- Browser extension support
+- Cloud deployment
+- Real-time URL monitoring
+
+---
+
+## 👩‍💻 Author
+
+**Harshitha**
+
+GitHub: https://github.com/harshitha3169
+
+---
+
+## 📄 License
+
+This project is developed for educational and academic purposes.
