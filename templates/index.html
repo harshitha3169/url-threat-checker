@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Threat Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="card" aria-label="URL Threat Checker">
+      <!-- Header with inline shield SVG -->
+      <header class="card-header">
+        <div class="logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1>URL Threat Checker</h1>
+          <p class="subtitle">Inspect any link's text structure to estimate phishing or malware risk.</p>
+        </div>
+      </header>
+
+      <!-- URL input form -->
+      <form id="check-form" class="url-form" novalidate>
+        <label for="url-input" class="sr-only">URL to check</label>
+        <input
+          id="url-input"
+          type="text"
+          name="url"
+          placeholder="Paste a URL here..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="check-btn" type="submit" class="primary-btn">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Check URL</span>
+        </button>
+      </form>
+
+      <!-- Inline error banner -->
+      <div id="error-box" class="error-box hidden" role="alert" aria-live="polite"></div>
+
+      <!-- Example URL buttons -->
+      <div class="examples-row">
+        <span class="examples-label">Try an example:</span>
+        <div class="example-buttons">
+          <button
+            type="button"
+            class="example-btn"
+            data-url="https://www.wikipedia.org"
+          >
+            Safe site (Wikipedia)
+          </button>
+          <button
+            type="button"
+            class="example-btn"
+            data-url="http://192.168.1.1/secure-login-verify-account.php"
+          >
+            IP + login keywords
+          </button>
+          <button
+            type="button"
+            class="example-btn"
+            data-url="http://paypal.com.account-update.example-site.xyz/login"
+          >
+            Lookalike subdomains
+          </button>
+        </div>
+      </div>
+
+      <!-- Prediction result card -->
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-top">
+          <div class="verdict-column">
+            <div id="verdict-badge" class="verdict-badge">
+              <span id="verdict-icon" class="verdict-icon" aria-hidden="true"></span>
+              <span id="verdict-text">BENIGN</span>
+            </div>
+            <p id="result-explanation" class="explanation"></p>
+            <div class="result-actions">
+              <button id="copy-btn" type="button" class="secondary-btn">Copy result</button>
+            </div>
+          </div>
+
+          <!-- Semicircular SVG probability gauge -->
+          <div class="gauge-box" aria-label="Malicious probability gauge">
+            <svg class="gauge-svg" viewBox="0 0 180 105">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22c55e" />
+                  <stop offset="50%" stop-color="#eab308" />
+                  <stop offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+              </defs>
+              <!-- Background track arc (radius 70, center 90,90) -->
+              <path
+                class="gauge-track"
+                d="M 20 90 A 70 70 0 0 1 160 90"
+                fill="none"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <!-- Active colored arc -->
+              <path
+                id="gauge-arc"
+                class="gauge-arc"
+                d="M 20 90 A 70 70 0 0 1 160 90"
+                fill="none"
+                stroke="url(#gaugeGradient)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <text id="gauge-percent" x="90" y="78" text-anchor="middle" class="gauge-percent">0%</text>
+              <text x="90" y="96" text-anchor="middle" class="gauge-caption">Malicious risk</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Collapsible feature breakdown -->
+        <div class="details-wrapper">
+          <button
+            id="details-toggle"
+            type="button"
+            class="details-toggle"
+            aria-expanded="false"
+            aria-controls="details-panel"
+          >
+            <span>Why this result?</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="details-panel" class="details-panel hidden">
+            <table class="features-table">
+              <thead>
+                <tr>
+                  <th>Extracted Feature</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="features-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent checks (in-memory JS list, last 5) -->
+      <section id="recent-section" class="recent-section hidden" aria-label="Recent checks">
+        <h2>Recent checks</h2>
+        <ul id="recent-list" class="recent-list"></ul>
+      </section>
+
+      <footer class="card-footer">
+        Analyzes URL text only. The link is never opened.
+      </footer>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
